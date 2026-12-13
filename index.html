@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>줍줍 한 스푼 — 오늘의 무료 이벤트·혜택 모아둔 곳</title>
+<meta name="description" content="로그인 없이 참여 가능한 무료 이벤트만 직접 열어 보고 확인해서 모았어요. 경품·기프티콘 받아 가세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="줍줍 한 스푼 — 오늘의 무료 이벤트·혜택">
+<meta property="og:description" content="AI가 폼까지 직접 열어 검증한 진짜 공짜 이벤트만 매일 모아 둬요. 커피·네이버페이·상품권 챙겨 가세요.">
+<meta property="og:image" content="https://gunje3352q-byte.github.io/jupjup-moa/og.png">
+<meta property="og:url" content="https://gunje3352q-byte.github.io/jupjup-moa/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f2430">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://gunje3352q-byte.github.io/jupjup-moa/">
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #646b77;
+    --border: #e7ebf2;
+    --accent: #ff5a36;
+    --accent-soft: #fff1ed;
+    --green: #12945a;
+    --green-soft: #eaf8f1;
+    --amber: #b45309;
+    --amber-soft: #fef5e7;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --kakao: #fee500;
+    --bar: 76px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: calc(var(--bar) + 20px + env(safe-area-inset-bottom));
+    word-break: keep-all;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 16px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1f2430 0%, #2d3548 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 20px 18px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 24px rgba(24, 26, 31, 0.12);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .brand { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .team-pill {
+    font-size: 11px; font-weight: 700;
+    background: rgba(255,255,255,0.14);
+    padding: 4px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .slogan { font-size: 13.5px; color: #dbe2ef; margin-bottom: 14px; }
+  .slogan b { color: #ffd166; }
+
+  .hero-cta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none; border-radius: 14px; padding: 12px 14px;
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+    border: 1px solid transparent;
+  }
+  .cta.kakao { background: var(--kakao); color: #191919; }
+  .cta.threads { background: rgba(255,255,255,0.10); color: #fff; border-color: rgba(255,255,255,0.22); }
+  .cta-sub { font-size: 11.5px; font-weight: 600; opacity: 0.72; display: block; margin-top: 2px; }
+
+  .streak-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .streak-info { font-size: 12.5px; color: #dbe2ef; }
+  .streak-info strong { color: #ffd166; font-size: 14.5px; }
+  .streak-btn {
+    border: 0; border-radius: 10px; padding: 8px 13px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+    background: var(--accent); color: #fff;
+    white-space: nowrap;
+  }
+  .streak-btn.done { background: #2e9e68; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 10px 12px; text-align: center;
+  }
+  .stat .num { font-size: 18px; font-weight: 800; }
+  .stat .lbl { font-size: 11.5px; color: var(--muted); }
+
+  .notice {
+    display: flex; gap: 8px; align-items: flex-start;
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px 12px; font-size: 12px; color: var(--muted); margin-bottom: 14px;
+  }
+  .notice b { color: #334155; font-weight: 700; }
+
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .card.checked { border-color: #b7e4cc; background: #fbfefc; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .dday {
+    font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 8px;
+    background: var(--blue-soft); color: var(--blue); white-space: nowrap;
+  }
+  .dday.urgent { background: var(--accent-soft); color: var(--accent); }
+  .host { font-size: 12px; color: var(--muted); text-align: right; }
+  .card-title { font-size: 16px; font-weight: 800; line-height: 1.35; margin-bottom: 6px; }
+  .prize { font-size: 13.5px; font-weight: 700; color: #1f2937; margin-bottom: 10px; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .badge { font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
+  .badge.ok { background: var(--green-soft); color: var(--green); }
+  .badge.warn { background: var(--amber-soft); color: var(--amber); }
+  .badge.info { background: #f1f5f9; color: #475569; }
+
+  .verify-box {
+    background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px;
+    padding: 9px 11px; font-size: 12.5px; color: #334155; margin-bottom: 12px;
+  }
+  .verify-box strong { color: #0f172a; }
+
+  .actions { display: flex; gap: 8px; }
+  .btn-go {
+    flex: 1; text-align: center; text-decoration: none;
+    background: var(--text); color: #fff;
+    border-radius: 12px; padding: 11px 12px; font-size: 13.5px; font-weight: 700;
+  }
+  .btn-check {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn-check.done { background: var(--green-soft); border-color: #9ae0bc; color: var(--green); }
+
+  .empty { text-align: center; padding: 30px 18px; color: var(--muted); font-size: 13.5px; }
+  .empty b { display: block; color: var(--text); font-size: 15px; margin-bottom: 6px; }
+  .empty a { color: var(--accent); font-weight: 800; text-decoration: none; }
+
+  .footer-promo {
+    margin-top: 20px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 18px 16px; text-align: center;
+  }
+  .footer-promo h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
+  .footer-promo p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+  .promo-links { display: flex; gap: 8px; }
+  .promo-links a {
+    flex: 1; text-decoration: none; padding: 11px 8px; border-radius: 12px;
+    font-size: 13px; font-weight: 800; background: var(--kakao); color: #191919;
+  }
+  .promo-links a.threads { background: #181a1f; color: #fff; }
+
+  .foot-note { margin-top: 18px; font-size: 11.5px; color: #8b93a1; text-align: center; line-height: 1.6; }
+  .foot-note a { color: #8b93a1; }
+
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(246, 248, 251, 0.92);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+  }
+  .bottom-bar a {
+    flex: 1; text-align: center; text-decoration: none;
+    padding: 12px 8px; border-radius: 12px;
+    font-size: 13.5px; font-weight: 800;
+  }
+  .bottom-bar a.kakao { background: var(--kakao); color: #191919; }
+  .bottom-bar a.threads { background: #181a1f; color: #fff; }
+
+  @media (min-width: 720px) {
+    .bottom-bar { display: none; }
+    body { padding-bottom: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">🥄 줍줍 한 스푼</div>
+      <div class="team-pill">직접 확인 · <span id="updatedAt">12.13</span></div>
+    </div>
+    <p class="slogan">말뿐인 "로그인 없음"에 속지 마세요. 폼까지 <b>직접 열어 보고</b> 딱지 붙인 진짜 공짜 이벤트만 모았어요.</p>
+
+    <div class="hero-cta">
+      <a class="cta kakao" href="https://open.kakao.com/o/geB0V1Yi" target="_blank" rel="noopener noreferrer">
+        💬 줍줍 한 스푼 카톡방 바로가기
+        <span class="cta-sub">새 이벤트는 방에서 가장 먼저</span>
+      </a>
+      <a class="cta threads" href="https://www.threads.com/@jupjup_spoon" target="_blank" rel="noopener noreferrer">🧵 스레드 @jupjup_spoon</a>
+    </div>
+
+    <div class="streak-bar">
+      <div class="streak-info">🔥 내 연속 출석: <strong id="streakCount">0일</strong> <span id="streakMsg"></span></div>
+      <button class="streak-btn" id="streakBtn" type="button">오늘 출석 찍기</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">진행 중</div></div>
+    <div class="stat"><div class="num" id="statUrgent">0</div><div class="lbl">오늘 마감</div></div>
+    <div class="stat"><div class="num" id="statDone">0</div><div class="lbl">내가 응모함</div></div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-filter="all" type="button">전체 보기</button>
+    <button class="tab" data-filter="urgent" type="button">🔥 오늘·내일 마감</button>
+    <button class="tab" data-filter="easy" type="button">⚡ 로그인 없음</button>
+    <button class="tab" data-filter="done" type="button">✅ 내가 응모함</button>
+  </nav>
+
+  <main class="list" id="eventList"></main>
+
+  <section class="footer-promo">
+    <h3>🥄 줍줍 한 스푼</h3>
+    <p>커피·상품권·네이버페이, 새로 뜬 건 카톡방과 스레드에 먼저 올려요</p>
+    <div class="promo-links">
+      <a href="https://open.kakao.com/o/geB0V1Yi" target="_blank" rel="noopener noreferrer">💬 카톡방</a>
+      <a class="threads" href="https://www.threads.com/@jupjup_spoon" target="_blank" rel="noopener noreferrer">🧵 스레드</a>
+    </div>
+  </section>
+
+  <p class="foot-note">
+    경품·마감일은 주최 측 사정으로 바뀔 수 있어요. 응모 전 꼭 공식 페이지에서 확인해 주세요.<br>
+    © 2026 줍줍 한 스푼 · <a href="https://www.threads.com/@jupjup_spoon" target="_blank" rel="noopener noreferrer">@jupjup_spoon</a>
+  </p>
+</div>
+
+<div class="bottom-bar">
+  <a class="kakao" href="https://open.kakao.com/o/geB0V1Yi" target="_blank" rel="noopener noreferrer">💬 카톡방에서 매일 받기</a>
+  <a class="threads" href="https://www.threads.com/@jupjup_spoon" target="_blank" rel="noopener noreferrer">🧵 스레드</a>
+</div>
+
+<script>
+const EVENTS = [
+  {
+    id: "scienceall-202612",
+    title: "사이언스올 하반기 이용 만족도 조사",
+    host: "한국과학창의재단",
+    prize: "네이버페이 2만 원(10명) + 5천 원(200명)",
+    deadline: "2026-12-13",
+    noLogin: true,
+    badges: [
+      { text: "✅ 로그인 불필요", cls: "ok" },
+      { text: "📝 성별·연령·지역 필수", cls: "info" },
+      { text: "⏱️ 약 3분", cls: "info" }
+    ],
+    verifyNote: "직접 확인 (12.13 11:00): 로그인 없이 참여 가능. 성별·연령·거주지·직업 선택과 짧은 의견 입력은 필수예요.",
+    url: "https://www.scienceall.com/brd/board/367/L/menu/299?bbsSn=416515&brdType=R"
+  },
+  {
+    id: "ipa-202612",
+    title: "인천항만공사(IPA) 홈페이지 만족도 조사",
+    host: "인천항만공사",
+    prize: "스타벅스 아메리카노 (200명)",
+    deadline: "2026-12-13",
+    noLogin: true,
+    badges: [
+      { text: "✅ 로그인 불필요", cls: "ok" },
+      { text: "📝 약 30문항", cls: "info" }
+    ],
+    verifyNote: "직접 확인 (12.12 10:30): 누구나 로그인 없이 참여 가능해요. 기프티콘은 12월 17일 일괄 발송 예정이에요.",
+    url: "https://srv.sthp.kr/survey/20260453/"
+  },
+  {
+    id: "tfood-202612",
+    title: "식품안전정보원 식품이력 퀴즈",
+    host: "식품안전정보원",
+    prize: "아이스 아메리카노 쿠폰 (100명)",
+    deadline: "2026-12-14",
+    noLogin: true,
+    badges: [
+      { text: "⭐ 추천도 높음", cls: "ok" },
+      { text: "✅ 로그인 불필요", cls: "ok" },
+      { text: "🎯 정답: 1번", cls: "ok" },
+      { text: "⚡ 1분 컷", cls: "ok" }
+    ],
+    verifyNote: "직접 응모 확인 (12.13 11:00): 로그인 없이 1분 만에 끝나요. 정답은 ①번(948012220271031)이에요.",
+    url: "https://naver.me/F93CBfZg"
+  },
+  {
+    id: "tp-202612",
+    title: "사학연금 홍보성과측정 종합 설문조사",
+    host: "사립학교교직원연금공단",
+    prize: "투썸 아이스 아메리카노 R (300명)",
+    deadline: "2026-12-16",
+    noLogin: true,
+    badges: [
+      { text: "⭐ 추천도 높음", cls: "ok" },
+      { text: "✅ 로그인 불필요", cls: "ok" },
+      { text: "⚡ 7문항 간단", cls: "ok" }
+    ],
+    verifyNote: "직접 확인 (12.12 10:30): 교직원이 아니어도 국민 누구나 참여 가능해요. 12월 22일 발표예요.",
+    url: "https://forms.gle/q7399PDVAKc5PD7v6"
+  },
+  {
+    id: "bpa-202612",
+    title: "부산항만공사 부산항 10대 성과 온라인 투표",
+    host: "부산항만공사",
+    prize: "커피 기프티콘 (100명)",
+    deadline: "2026-12-16",
+    noLogin: true,
+    badges: [
+      { text: "⭐ 추천도 높음", cls: "ok" },
+      { text: "✅ 로그인 불필요", cls: "ok" },
+      { text: "⚡ 1분 투표", cls: "ok" }
+    ],
+    verifyNote: "직접 확인 (12.12 10:30): 15개 성과 중 3개만 고르는 초간단 투표예요. 12월 21일 발표·발송이에요.",
+    url: "https://m.site.naver.com/2mstw"
+  },
+  {
+    id: "goodprice-202612",
+    title: "행정안전부 착한가격업소 만족도 설문",
+    host: "행정안전부",
+    prize: "편의점 5천 원(100명) + 우수 의견 1만 원(3명)",
+    deadline: "2026-12-16",
+    noLogin: false,
+    badges: [
+      { text: "⚠️ 구글 이메일 자동 수집", cls: "warn" },
+      { text: "⏱️ 약 5분", cls: "info" },
+      { text: "추천도 낮음", cls: "warn" }
+    ],
+    verifyNote: "직접 확인 (12.13 11:00): 별도 가입은 없지만 구글 폼이라 구글 계정 이메일이 자동으로 수집돼요.",
+    url: "https://forms.gle/ZUA4nJT8RPz4Vvo28"
+  },
+  {
+    id: "e2u-202612",
+    title: "한국에너지정보문화재단 E2U 홍보 퀴즈",
+    host: "한국에너지정보문화재단",
+    prize: "맥북 네오(1명)·에어팟 프로3(2명)·올리브영(10명)·메가커피(300명)",
+    deadline: "2026-12-17",
+    noLogin: false,
+    badges: [
+      { text: "⚠️ 구글 로그인 필수", cls: "warn" },
+      { text: "🎯 정답: ① 에너지 정책소통센터", cls: "ok" },
+      { text: "추천도 낮음", cls: "warn" }
+    ],
+    verifyNote: "직접 확인 (12.13 11:00): 구글 계정 로그인이 필요하고, 카톡 채널 추가 캡처(선택) 첨부 칸이 있어요.",
+    url: "https://forms.gle/H2HsF2KXPA2Kn7Z8A"
+  },
+  {
+    id: "mogef-202612",
+    title: "성평등가족부 대표 누리집 이용만족도 조사",
+    host: "성평등가족부",
+    prize: "커피·제과 상품권 1만 원권 (300명)",
+    deadline: "2026-12-20",
+    noLogin: true,
+    badges: [
+      { text: "✅ 로그인 불필요", cls: "ok" },
+      { text: "📝 필수 28문항+서술형", cls: "warn" },
+      { text: "추천도 낮음", cls: "warn" }
+    ],
+    verifyNote: "직접 확인 (12.13 11:00): 로그인은 없지만 필수 28문항과 서술형이 있어 약 7분 걸려요.",
+    url: "https://www.mogef.go.kr/cp/ocp/cp_ocp_s001d.do"
+  }
+];
+
+const LS_DONE = "jupjup_spoon_done_v1";
+const LS_STREAK = "jupjup_spoon_streak_v1";
+const KAKAO_URL = "https://open.kakao.com/o/geB0V1Yi";
+let currentFilter = "all";
+
+/* ---- 날짜: 한국 시간 기준 ---- */
+function kstDateStr(d) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(d || new Date());
+  const get = t => parts.find(p => p.type === t).value;
+  return get("year") + "-" + get("month") + "-" + get("day");
+}
+function daysLeft(deadline) {
+  const today = Date.parse(kstDateStr() + "T00:00:00+09:00");
+  const end = Date.parse(deadline + "T00:00:00+09:00");
+  return Math.round((end - today) / 86400000);
+}
+function ddayLabel(deadline) {
+  const n = daysLeft(deadline);
+  if (n < 0) return { text: "마감", urgent: false, live: false };
+  if (n === 0) return { text: "D-0 오늘 마감", urgent: true, live: true };
+  if (n === 1) return { text: "D-1 내일 마감", urgent: true, live: true };
+  return { text: "D-" + n, urgent: false, live: true };
+}
+function md(deadline) { return deadline.slice(5).replace("-", "/"); }
+
+/* ---- 저장소 ---- */
+function getDoneMap() {
+  try { return JSON.parse(localStorage.getItem(LS_DONE) || "{}"); } catch { return {}; }
+}
+function saveDoneMap(map) { localStorage.setItem(LS_DONE, JSON.stringify(map)); }
+
+function renderStreak() {
+  let data = { count: 0, last: "" };
+  try { data = JSON.parse(localStorage.getItem(LS_STREAK) || '{"count":0,"last":""}'); } catch {}
+  const today = kstDateStr();
+  const btn = document.getElementById("streakBtn");
+  document.getElementById("streakCount").textContent = (data.count || 0) + "일";
+  if (data.last === today) {
+    btn.textContent = "오늘 출석 완료 ✓";
+    btn.classList.add("done");
+    document.getElementById("streakMsg").textContent = "· 내일도 들러 주세요";
+  } else {
+    btn.textContent = "오늘 출석 찍기";
+    btn.classList.remove("done");
+    document.getElementById("streakMsg").textContent = "";
+  }
+}
+
+document.getElementById("streakBtn").addEventListener("click", () => {
+  let data = { count: 0, last: "" };
+  try { data = JSON.parse(localStorage.getItem(LS_STREAK) || '{"count":0,"last":""}'); } catch {}
+  const today = kstDateStr();
+  if (data.last === today) return;
+  const y = new Date();
+  y.setDate(y.getDate() - 1);
+  data.count = (data.last === kstDateStr(y)) ? (data.count || 0) + 1 : 1;
+  data.last = today;
+  localStorage.setItem(LS_STREAK, JSON.stringify(data));
+  renderStreak();
+});
+
+/* ---- 목록 ---- */
+function render() {
+  const doneMap = getDoneMap();
+  const listEl = document.getElementById("eventList");
+
+  const live = EVENTS
+    .map(e => ({ e, d: ddayLabel(e.deadline) }))
+    .filter(x => x.d.live)
+    .sort((a, b) => a.e.deadline.localeCompare(b.e.deadline));
+
+  document.getElementById("statTotal").textContent = live.length;
+  document.getElementById("statUrgent").textContent = live.filter(x => x.d.urgent).length;
+  document.getElementById("statDone").textContent = live.filter(x => doneMap[x.e.id]).length;
+
+  let filtered = live;
+  if (currentFilter === "urgent") filtered = live.filter(x => x.d.urgent);
+  else if (currentFilter === "easy") filtered = live.filter(x => x.e.noLogin);
+  else if (currentFilter === "done") filtered = live.filter(x => doneMap[x.e.id]);
+
+  if (!filtered.length) {
+    const msg = currentFilter === "done"
+      ? '<div class="empty"><b>아직 체크한 이벤트가 없어요</b>응모하고 나서 <b style="display:inline">응모 체크</b>를 눌러 보세요!</div>'
+      : currentFilter === "all"
+        ? '<div class="empty"><b>지금은 진행 중인 이벤트가 없어요</b>새 이벤트는 <a href="' + KAKAO_URL + '" target="_blank" rel="noopener noreferrer">카톡방</a>과 스레드에 가장 먼저 올라와요!</div>'
+        : '<div class="empty"><b>여기에 해당하는 이벤트가 없어요</b>다른 탭을 눌러 보세요.</div>';
+    listEl.innerHTML = msg;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(({ e, d }) => {
+    const doneVal = doneMap[e.id];
+    const isDone = !!doneVal;
+    const doneDate = (typeof doneVal === "string" && doneVal.length >= 10) ? doneVal.slice(5).replace("-", "/") + " " : "";
+    const badgesHtml = e.badges.map(b => `<span class="badge ${b.cls}">${b.text}</span>`).join("");
+    return `
+      <article class="card ${isDone ? "checked" : ""}">
+        <div class="card-top">
+          <span class="dday ${d.urgent ? "urgent" : ""}">${d.text} · ~${md(e.deadline)}</span>
+          <span class="host">${e.host}</span>
+        </div>
+        <h2 class="card-title">${e.title}</h2>
+        <div class="prize">🎁 ${e.prize}</div>
+        <div class="badges">${badgesHtml}</div>
+        <div class="verify-box"><strong>🔍 확인 메모</strong> · ${e.verifyNote}</div>
+        <div class="actions">
+          <a class="btn-go" href="${e.url}" target="_blank" rel="noopener noreferrer">공식 페이지 열기 ↗</a>
+          <button class="btn-check ${isDone ? "done" : ""}" data-id="${e.id}" type="button">${isDone ? `✅ ${doneDate}응모함` : "응모 체크"}</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  listEl.querySelectorAll(".btn-check").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-id");
+      const m = getDoneMap();
+      if (m[id]) delete m[id];
+      else m[id] = kstDateStr();
+      saveDoneMap(m);
+      render();
+    });
+  });
+}
+
+document.getElementById("tabs").addEventListener("click", (ev) => {
+  const btn = ev.target.closest(".tab");
+  if (!btn) return;
+  currentFilter = btn.getAttribute("data-filter");
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+});
+
+const today = kstDateStr();
+document.getElementById("updatedAt").textContent = today.slice(5).replace("-", ".");
+
+renderStreak();
+render();
+</script>
+</body>
+</html>
