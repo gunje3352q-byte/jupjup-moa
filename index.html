@@ -257,33 +257,80 @@
 <script>
 const EVENTS = [
   {
-    id: "scienceall-202612",
-    title: "사이언스올 하반기 이용 만족도 조사",
-    host: "한국과학창의재단",
-    prize: "네이버페이 2만 원(10명) + 5천 원(200명)",
-    deadline: "2026-12-13",
+    id: "gangbuk-202612",
+    title: "강북구 유튜브·SNS 만족도 조사",
+    host: "서울특별시 강북구청",
+    prize: "모바일상품권 1만 원 상당 (200명)",
+    deadline: "2026-12-14",
     noLogin: true,
     badges: [
+      { text: "⏰ 오늘 마감", cls: "warn" },
+      { text: "⭐ 대규모 200명", cls: "ok" },
       { text: "✅ 로그인 불필요", cls: "ok" },
-      { text: "📝 성별·연령·지역 필수", cls: "info" },
-      { text: "⏱️ 약 3분", cls: "info" }
+      { text: "⚡ 1~2분 컷", cls: "ok" }
     ],
-    verifyNote: "직접 확인 (12.13 11:00): 로그인 없이 참여 가능. 성별·연령·거주지·직업 선택과 짧은 의견 입력은 필수예요.",
-    url: "https://www.scienceall.com/brd/board/367/L/menu/299?bbsSn=416515&brdType=R"
+    verifyNote: "직접 확인 (12.14 09:20): 로그인 없는 네이버폼. 오늘 23:30 마감이에요.",
+    url: "https://form.naver.com/response/CYiHuJ1pbYW"
   },
   {
-    id: "ipa-202612",
-    title: "인천항만공사(IPA) 홈페이지 만족도 조사",
-    host: "인천항만공사",
-    prize: "스타벅스 아메리카노 (200명)",
-    deadline: "2026-12-13",
+    id: "hana-etf-202612",
+    title: "1Q ETF 혁신ETF 수상 기념 퀴즈",
+    host: "하나자산운용",
+    prize: "메가MGC커피 아메리카노 (200명)",
+    deadline: "2026-12-18",
+    noLogin: true,
+    badges: [
+      { text: "⭐ 추천도 높음", cls: "ok" },
+      { text: "✅ 로그인 불필요", cls: "ok" },
+      { text: "🎯 정답: 1번", cls: "ok" },
+      { text: "⚡ 1분 컷", cls: "ok" }
+    ],
+    verifyNote: "직접 확인 (12.14 10:00): 로그인 없이 정답 1번 고르고 연락처 넣으면 끝나요.",
+    url: "https://form.naver.com/response/A6zFJ0uUTg3"
+  },
+  {
+    id: "junggu-char-202612",
+    title: "중구청 캐릭터 출시 기념 한마디 이벤트",
+    host: "서울특별시 중구청",
+    prize: "투썸플레이스 아메리카노 (500명)",
+    deadline: "2026-12-20",
+    noLogin: true,
+    badges: [
+      { text: "🔥 초대규모 500명", cls: "ok" },
+      { text: "✅ 로그인 불필요", cls: "ok" },
+      { text: "⚡ 한마디 작성", cls: "ok" }
+    ],
+    verifyNote: "직접 확인 (12.14 10:00): 로그인 없는 네이버폼. 캐릭터 응원 한마디 적으면 돼요.",
+    url: "https://form.naver.com/response/1LECB8YvJHR"
+  },
+  {
+    id: "kspo-cycle-202612",
+    title: "2026 경륜·경정 브랜드 공감도 조사",
+    host: "국민체육진흥공단",
+    prize: "네이버페이 포인트 5,000원권 (200명)",
+    deadline: "2026-12-24",
+    noLogin: true,
+    badges: [
+      { text: "⭐ 대규모 200명", cls: "ok" },
+      { text: "✅ 로그인 불필요", cls: "ok" },
+      { text: "⚡ 2분 컷", cls: "ok" }
+    ],
+    verifyNote: "직접 확인 (12.14 10:00): 로그인 없는 네이버폼. 네페 5천 원 200명 추첨이에요.",
+    url: "https://form.naver.com/response/JrXZLp8092S"
+  },
+  {
+    id: "tax-tribunal-202612",
+    title: "2026 우수심판례 대국민 투표",
+    host: "조세심판원",
+    prize: "네이버페이 1만 원(100명) + 50만 원 등",
+    deadline: "2026-12-17",
     noLogin: true,
     badges: [
       { text: "✅ 로그인 불필요", cls: "ok" },
-      { text: "📝 약 30문항", cls: "info" }
+      { text: "🎁 네페 1만 원", cls: "ok" }
     ],
-    verifyNote: "직접 확인 (12.12 10:30): 누구나 로그인 없이 참여 가능해요. 기프티콘은 12월 17일 일괄 발송 예정이에요.",
-    url: "https://srv.sthp.kr/survey/20260453/"
+    verifyNote: "직접 확인 (12.14 10:00): 로그인 없이 심판례 2건 투표하고 번호 입력하면 돼요.",
+    url: "https://form.naver.com/response/Ab8mFY6c0tH"
   },
   {
     id: "tfood-202612",
